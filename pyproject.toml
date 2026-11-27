@@ -1,0 +1,54 @@
+# Baysöz Labs <baysozlabs@proton.me> — offline Kubernetes RBAC escalation-path oracle.
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-rbacpaths"
+version = "1.0.0"
+description = "Offline Kubernetes RBAC escalation-path oracle with SARIF CI gates — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.13"
+dependencies = ["PyYAML>=6.0.2"]
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+keywords = [
+    "kubernetes",
+    "rbac",
+    "security",
+    "devops-platform",
+    "sarif",
+    "baysöz-labs",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: System :: Systems Administration",
+]
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-rbacpaths"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-rbacpaths/issues"
+
+[project.scripts]
+rbacpaths = "baysoz_rbacpaths.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.17"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_rbacpaths"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

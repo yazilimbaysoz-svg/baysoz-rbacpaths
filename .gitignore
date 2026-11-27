@@ -1,0 +1,13 @@
+# Baysöz Labs <baysozlabs@proton.me> — repository ignore policy.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+uv.lock
+*.sarif
+.DS_Store

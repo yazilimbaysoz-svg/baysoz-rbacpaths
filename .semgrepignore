@@ -1,0 +1,5 @@
+# Baysöz Labs <baysozlabs@proton.me> — semgrep scan exclusions.
+.venv/
+dist/
+build/
+*.lock

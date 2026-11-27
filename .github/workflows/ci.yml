@@ -1,0 +1,45 @@
+# Baysöz Labs <baysozlabs@proton.me> — zero-defect CI gate.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86
+
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+
+      - name: Create environment and install
+        run: |
+          uv venv
+          uv pip install -e .
+          uv pip install pytest ruff semgrep
+
+      - name: Unit and adversarial tests
+        run: uv run pytest -q
+
+      - name: Static analysis
+        run: uv run ruff check --select E,F,W,S,B .
+
+      - name: Security analysis
+        run: uv run semgrep --config p/default --error .
+
+      - name: Live CLI smoke gate
+        run: |
+          uv run rbacpaths --version
+          uv run rbacpaths rules --format json > rules.json
+          uv run rbacpaths scan tests --format sarif --output results.sarif --fail-on none
